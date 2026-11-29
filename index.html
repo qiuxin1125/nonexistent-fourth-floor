@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="《不存在的四楼》完整分支互动短剧。" />
+    <title>不存在的四楼｜完整分支版</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="不存在的四楼｜完整分支互动影游" />
+    <meta property="og:description" content="你知道剧情，他知道出口。在七次抉择中走出自己的结局。" />
+    <meta property="og:image" content="https://qiuxin1125.github.io/nonexistent-fourth-floor/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="golden-style.css?v=20260829-portfolio-v07" />
+  </head>
+  <body>
+    <main id="app" class="app" aria-label="不存在的四楼完整分支互动影游">
+      <section id="title-screen" class="title-screen screen is-active" aria-label="标题画面">
+        <img class="title-art" src="game_assets/images/shot_cover_art.png" alt="周晏与符玘南共同握住蝴蝶刀" />
+        <div class="title-shade" aria-hidden="true"></div>
+        <button id="archive-button" class="archive-entry" type="button">制作档案 <span>↗</span></button>
+        <div class="title-copy">
+          <p class="eyebrow">第一章·互动影游</p>
+          <h1>不存在的四楼</h1>
+          <p class="tagline">你知道剧情。他知道出口。<br />但今晚，规则先看见了你们。</p>
+          <div id="build-card" class="build-card technical-only" aria-live="polite">
+            <div><span>影片预检</span><strong id="build-progress">读取唯一素材账本…</strong></div>
+            <i><b id="build-progress-bar"></b></i>
+            <p id="build-detail">正在确认所有选择前、结果与桥接视频。</p>
+          </div>
+          <div class="title-actions">
+            <button id="start-button" class="primary-button" type="button" disabled>正在准备故事</button>
+            <button id="preview-button" class="secondary-button" type="button" hidden>预览已审核镜头</button>
+          </div>
+          <p class="headphone-note">建议佩戴耳机 · 数字键 1 / 2 / 3 也可作出选择</p>
+        </div>
+      </section>
+
+      <section id="play-screen" class="play-screen screen" aria-label="完整分支播放器" hidden>
+        <div id="viewport-blackout" class="viewport-blackout" aria-hidden="true"></div>
+        <div id="stage" class="stage" aria-live="off">
+          <video id="story-video" playsinline preload="auto">
+            <track id="subtitle-track" kind="subtitles" srclang="zh-CN" label="中文" default />
+          </video>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div class="stage-grain" aria-hidden="true"></div>
+        </div>
+
+        <header id="player-header" class="player-header">
+          <div>
+            <span id="route-label">第一章·互动影游</span>
+            <strong id="scene-label">落入正文</strong>
+          </div>
+          <div class="header-actions">
+            <button id="sound-button" type="button" aria-label="切换声音" aria-pressed="true">声音·开</button>
+            <button id="exit-button" type="button">返回标题</button>
+          </div>
+        </header>
+
+        <div id="continuity-ribbon" class="continuity-ribbon" aria-label="剧情连续性" hidden></div>
+
+        <section id="choice-panel" class="choice-panel" aria-label="玩家选择" hidden>
+          <p>故事正在等待你的决定</p>
+          <h2 id="choice-prompt"></h2>
+          <div id="choice-list" class="choice-list"></div>
+          <small>数字键 1 / 2 / 3 也可选择；终局选项会根据此前行为解锁。</small>
+        </section>
+
+        <section id="interaction-layer" class="interaction-layer" hidden aria-label="互动事件"></section>
+
+        <div id="playback-gate" class="playback-gate" hidden>
+          <strong id="gate-title">播放已暂停</strong>
+          <p id="gate-copy">点击继续播放剧情。</p>
+          <button id="gate-button" class="primary-button" type="button">继续播放</button>
+        </div>
+
+        <footer id="player-footer" class="player-footer">
+          <div class="chapter-progress"><i><b id="chapter-progress-bar"></b></i><span id="chapter-progress-copy">00:00·序章</span></div>
+          <div id="route-beats" class="route-beats" aria-label="完整分支进度"></div>
+        </footer>
+      </section>
+
+      <section id="ending-screen" class="ending-screen screen" hidden aria-label="章节结局">
+        <img id="ending-image" src="game_assets/images/shot_v22_009_contract_break.png" alt="章节结局" />
+        <div class="ending-shade" aria-hidden="true"></div>
+        <div class="ending-copy">
+          <p id="ending-type" class="eyebrow">章节结局</p>
+          <h2 id="ending-title">结局</h2>
+          <p id="ending-description"></p>
+          <blockquote id="ending-quote"></blockquote>
+          <div id="ending-facts" class="ending-facts"></div>
+          <div class="ending-actions">
+            <button id="dossier-button" class="primary-button" type="button">查看规则档案</button>
+            <button id="restart-button" class="secondary-button" type="button">重新走一遍</button>
+            <button id="ending-archive-button" class="text-button" type="button">查看制作档案</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="archive-panel" class="portfolio-panel archive-panel" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+      <div class="panel-backdrop" data-close-panel="archive" aria-hidden="true"></div>
+      <article class="panel-sheet">
+        <header class="panel-header">
+          <div>
+            <p class="panel-kicker">EVALUATOR MODE · 制作实验室</p>
+            <h2 id="archive-title">一部互动影游，和它背后的 AI 内容系统</h2>
+          </div>
+          <button id="archive-close-button" class="panel-close" type="button" aria-label="关闭制作档案">返回故事</button>
+        </header>
+
+        <div class="archive-hero">
+          <p>项目核心不是把生成视频排进网页，而是建立从角色圣经、分支脚本、镜头生产、一致性审核，到素材账本、状态记录和 Web 播放的一整套链路。</p>
+          <div class="archive-stats" aria-label="项目真实数据">
+            <div><strong id="archive-runtime">44 / 44</strong><span>运行视频通过</span></div>
+            <div><strong id="archive-candidates">105 → 44</strong><span>候选到准入</span></div>
+            <div><strong id="archive-choices">21</strong><span>选择结果</span></div>
+            <div><strong id="archive-endings">3</strong><span>动态终局</span></div>
+            <div><strong id="archive-duration">3–6 min</strong><span>典型单路线</span></div>
+          </div>
+          <p class="data-note">以上数据直接读取唯一素材账本 <code>game_assets/manifest.json</code>，不使用展示用虚构指标。</p>
+        </div>
+
+        <section class="archive-section">
+          <div class="section-heading"><span>01</span><div><p>AI PRODUCTION PIPELINE</p><h3>从世界观到可播放分支</h3></div></div>
+          <ol class="pipeline" aria-label="AI 内容生产链路">
+            <li><b>01</b><span>世界观与<br />角色圣经</span></li><li><b>02</b><span>分支剧情树</span></li>
+            <li><b>03</b><span>镜头拆解</span></li><li><b>04</b><span>Prompt 模板</span></li>
+            <li><b>05</b><span>图像 / 视频<br />生成</span></li><li><b>06</b><span>配音与音效</span></li>
+            <li><b>07</b><span>一致性审核</span></li><li><b>08</b><span>唯一素材账本</span></li>
+            <li><b>09</b><span>分支状态机</span></li><li><b>10</b><span>Web 播放与<br />结局解锁</span></li>
+          </ol>
+        </section>
+
+        <section class="archive-section">
+          <div class="section-heading"><span>02</span><div><p>BRANCH SYSTEM</p><h3>共享主线，独立结果，明确桥接</h3></div></div>
+          <div id="archive-branch-map" class="branch-map" aria-label="分支拓扑"></div>
+          <p class="section-copy">场景接口统一为 <code>pre_choice → choice / minigame → result → bridge → next pre_choice</code>。每个选择先演完独有结果，再以人物位置、道具和空间移动回到共享节点。</p>
+        </section>
+
+        <section class="archive-section">
+          <div class="section-heading"><span>03</span><div><p>THE THREE HARD PROBLEMS</p><h3>真正困难的不是生成，而是组织</h3></div></div>
+          <div class="problem-grid">
+            <article><small>01 · SCALE</small><h4>多分支素材爆炸</h4><p>用共享前置场景、独立结果和桥接片段组织 21 个选择结果，避免机械复制整条路线。</p></article>
+            <article><small>02 · IDENTITY</small><h4>人物与道具一致性</h4><p>以审核母图为最高视觉依据，逐镜检查脸、发型、服装、蝴蝶刀、伤势和怪物形态。</p></article>
+            <article><small>03 · CONTINUITY</small><h4>镜头间动作连续</h4><p>审核首帧、中间帧和尾帧；用结果与桥接镜头连接动作、视线、站位和环境声。</p></article>
+          </div>
+        </section>
+
+        <section class="archive-section audit-section">
+          <div class="section-heading"><span>04</span><div><p>AI EVALUATION</p><h3>105 段候选视频，只有通过三重审核才能进入运行时</h3></div></div>
+          <div class="audit-columns">
+            <div><small>视觉审核</small><p>角色身份 · 发型服装 · 道具伤势 · 怪物形态 · 肢体异常 · 中文伪字</p></div>
+            <div><small>叙事适配</small><p>选择前信息 · 行为独有性 · 首尾帧衔接 · 空间连续 · 分支桥接</p></div>
+            <div><small>技术与音频</small><p>画幅帧率 · 黑帧损坏 · 台词动作匹配 · 环境声连续 · 字幕完整</p></div>
+          </div>
+          <div class="acceptance-meter"><span><b id="archive-acceptance-bar"></b></span><p><strong id="archive-acceptance-copy">44 / 105</strong> 候选视频进入当前可玩版本</p></div>
+        </section>
+
+        <footer class="archive-footer">
+          <p>产品定位：验证低成本 AIGC 视频生产与有状态分支叙事结合的可行性。</p>
+          <button id="archive-start-button" class="primary-button" type="button">进入故事</button>
+        </footer>
+      </article>
+    </section>
+
+    <section id="dossier-panel" class="portfolio-panel dossier-panel" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
+      <div class="panel-backdrop" data-close-panel="dossier" aria-hidden="true"></div>
+      <article class="panel-sheet">
+        <header class="panel-header">
+          <div><p class="panel-kicker">RULE ARCHIVE · 规则档案</p><h2 id="dossier-title">这条路线为什么抵达这里</h2></div>
+          <button id="dossier-close-button" class="panel-close" type="button" aria-label="关闭规则档案">返回结局</button>
+        </header>
+        <div class="dossier-summary">
+          <div><span id="dossier-ending-code">E02</span><h3 id="dossier-ending-title">危险共谋</h3><p id="dossier-progress">已发现结局 1 / 3 · 已探索选择 7 / 21</p></div>
+          <blockquote><small>基于选择向量生成的规则判词</small><p id="dossier-verdict"></p></blockquote>
+        </div>
+        <section class="state-vector" aria-label="选择状态向量">
+          <div><label>偏离 DEVIATION <b id="dossier-deviation-value">0</b></label><i><b id="dossier-deviation-bar"></b></i></div>
+          <div><label>暴露 EXPOSURE <b id="dossier-exposure-value">0</b></label><i><b id="dossier-exposure-bar"></b></i></div>
+          <div><label>关注 INTEREST <b id="dossier-interest-value">0</b></label><i><b id="dossier-interest-bar"></b></i></div>
+        </section>
+        <div class="dossier-grid">
+          <section><div class="mini-heading"><span>01</span><h3>完整选择轨迹</h3></div><ol id="dossier-timeline" class="choice-timeline"></ol></section>
+          <section><div class="mini-heading"><span>02</span><h3>连续性事实</h3></div><div id="dossier-facts" class="dossier-facts"></div></section>
+          <section><div class="mini-heading"><span>03</span><h3>尚未探索</h3></div><div id="dossier-unexplored" class="unexplored-list"></div></section>
+        </div>
+        <footer class="dossier-actions">
+          <button id="rewind-button" class="primary-button" type="button">回到最近关键选择</button>
+          <button id="dossier-restart-button" class="secondary-button" type="button">从头重新游玩</button>
+          <button id="dossier-archive-button" class="text-button" type="button">查看制作档案</button>
+        </footer>
+      </article>
+    </section>
+
+    <video id="preload-video" class="preload-video" playsinline preload="auto" muted aria-hidden="true"></video>
+    <script src="golden-game.js?v=20260829-portfolio-v07"></script>
+  </body>
+</html>

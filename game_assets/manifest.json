@@ -1,0 +1,1534 @@
+{
+  "schema_version": "3.0.0",
+  "build_id": "fourth-floor-ch01-full-branch-motion-v06-20260828",
+  "game": {
+    "game_id": "CH01_FULL",
+    "title": "不存在的四楼",
+    "edition": "完整分支·动态素材重剪版",
+    "playable": true,
+    "status": "ready_for_review",
+    "initial_scene": "OPN",
+    "scenes": [
+      {
+        "scene_id": "OPN",
+        "label": "落入正文",
+        "type": "pre_choice",
+        "clips": [
+          "opn01_writer_recut",
+          "opn02_anomaly_recut",
+          "opn03_landing_native",
+          "opn03_rules_native",
+          "opn04_outsider_native"
+        ],
+        "next": "N01_PRE"
+      },
+      {
+        "scene_id": "N01_PRE",
+        "label": "怪物压迫",
+        "type": "pre_choice",
+        "clips": [
+          "v_n01_choice_loop"
+        ],
+        "prompt": "它正在根据你的情绪确认猎物。你怎么做？",
+        "choice_ids": [
+          "N01A",
+          "N01B",
+          "N01C"
+        ]
+      },
+      {
+        "scene_id": "N01A",
+        "label": "屏住呼吸",
+        "type": "result_bridge",
+        "clips": [
+          "v_a02_creature_retreat",
+          "v_a03_team_approach"
+        ],
+        "next": "N02_PRE"
+      },
+      {
+        "scene_id": "N01B",
+        "label": "激怒怪物",
+        "type": "choice_entry",
+        "clips": [
+          "v_b01_evade_sign"
+        ],
+        "minigame": "chase",
+        "minigame_clip": "chase_minigame_loop_seedance2",
+        "next": "N01B_RESULT"
+      },
+      {
+        "scene_id": "N01B_RESULT",
+        "label": "追逐与救援",
+        "type": "result_bridge",
+        "clips": [
+          "v_b02_slide_shutter",
+          "v_bs01_light_rescue",
+          "v_bs02_withdraw",
+          "v_a03_team_approach"
+        ],
+        "next": "N02_PRE"
+      },
+      {
+        "scene_id": "N01C",
+        "label": "创造者痕迹",
+        "type": "result_bridge",
+        "clips": [
+          "n01c_breath_dialogue_recut",
+          "v_a02_creature_retreat",
+          "v_a03_team_approach"
+        ],
+        "next": "N02_PRE"
+      },
+      {
+        "scene_id": "N02_PRE",
+        "label": "身份盘问",
+        "type": "pre_choice",
+        "clips": [
+          "interrogation_native",
+          "scanner_native"
+        ],
+        "prompt": "没有编号的人会被制成工牌。你怎么回答？",
+        "choice_ids": [
+          "N02A",
+          "N02B",
+          "N02C"
+        ]
+      },
+      {
+        "scene_id": "N02A",
+        "label": "谎称迷路",
+        "type": "result_bridge",
+        "clips": [
+          "identity_c05_native"
+        ],
+        "next": "N03_PRE"
+      },
+      {
+        "scene_id": "N02B",
+        "label": "冒充十二号",
+        "type": "result_bridge",
+        "clips": [
+          "identity_b05_native"
+        ],
+        "next": "N03_PRE"
+      },
+      {
+        "scene_id": "N02C",
+        "label": "符玘南担保",
+        "type": "result_bridge",
+        "clips": [
+          "fu_entrance_native",
+          "identity_c03_native",
+          "zhou_unknown_native"
+        ],
+        "next": "N03_PRE"
+      },
+      {
+        "scene_id": "N03_PRE",
+        "label": "不存在的按钮",
+        "type": "pre_choice",
+        "clips": [
+          "n03_fourth_floor_button_native"
+        ],
+        "prompt": "规则四：商场不存在四楼。",
+        "choice_ids": [
+          "N03A",
+          "N03B",
+          "N03C"
+        ]
+      },
+      {
+        "scene_id": "N03A",
+        "label": "假装没看见",
+        "type": "result_bridge",
+        "clips": [
+          "n03_ignore_recut"
+        ],
+        "next": "N04_PRE"
+      },
+      {
+        "scene_id": "N03B",
+        "label": "提醒众人",
+        "type": "result_bridge",
+        "clips": [
+          "n03b_elevator_denial_native"
+        ],
+        "next": "N04_PRE"
+      },
+      {
+        "scene_id": "N03C",
+        "label": "按下四楼",
+        "type": "result_bridge",
+        "clips": [
+          "n03_a_result_native"
+        ],
+        "next": "N04_PRE"
+      },
+      {
+        "scene_id": "N04_PRE",
+        "label": "哭声规则",
+        "type": "pre_choice",
+        "clips": [
+          "n04_trigger_pre_recut",
+          "n04_deduction_native"
+        ],
+        "prompt": "规则要你进店，哭声却明明从四楼传来。",
+        "choice_ids": [
+          "N04A",
+          "N04B",
+          "N04C"
+        ]
+      },
+      {
+        "scene_id": "N04A",
+        "label": "立即进店",
+        "type": "result_bridge",
+        "clips": [
+          "n04_a_result_native"
+        ],
+        "next": "N05_PRE"
+      },
+      {
+        "scene_id": "N04B",
+        "label": "观察符玘南",
+        "type": "result_bridge",
+        "clips": [
+          "n04_observe_result_recut",
+          "n04_a_result_native"
+        ],
+        "next": "N05_PRE"
+      },
+      {
+        "scene_id": "N04C",
+        "label": "跟去电梯",
+        "type": "result_bridge",
+        "clips": [
+          "n03_elevator_tension",
+          "n04_a_result_native"
+        ],
+        "next": "N05_PRE"
+      },
+      {
+        "scene_id": "N05_PRE",
+        "label": "夺取蝴蝶刀",
+        "type": "pre_choice",
+        "clips": [
+          "n05_take_recut"
+        ],
+        "prompt": "符玘南已经扣住蝴蝶刀。你如何处理？",
+        "choice_ids": [
+          "N05A",
+          "N05B",
+          "N05C"
+        ]
+      },
+      {
+        "scene_id": "N05A",
+        "label": "正面阻止",
+        "type": "result_bridge",
+        "clips": [
+          "n05_confront_recut"
+        ],
+        "next": "N06_PRE"
+      },
+      {
+        "scene_id": "N05B",
+        "label": "沉默旁观",
+        "type": "result_bridge",
+        "clips": [
+          "n05_silent_bridge_recut"
+        ],
+        "next": "N06_PRE"
+      },
+      {
+        "scene_id": "N05C",
+        "label": "私下交易",
+        "type": "result_bridge",
+        "clips": [
+          "n05_deal_recut"
+        ],
+        "next": "N06_PRE"
+      },
+      {
+        "scene_id": "N06_PRE",
+        "label": "十七号违规",
+        "type": "pre_choice",
+        "clips": [
+          "n06_threshold_recut"
+        ],
+        "prompt": "赵鹤鸣被规则锁定。改写死亡会暴露你。",
+        "choice_ids": [
+          "N06A",
+          "N06B",
+          "N06C"
+        ]
+      },
+      {
+        "scene_id": "N06A",
+        "label": "放弃赵鹤鸣",
+        "type": "result_bridge",
+        "clips": [
+          "n06_abandon_recut"
+        ],
+        "next": "N07_PRE"
+      },
+      {
+        "scene_id": "N06B",
+        "label": "直接切断锚点",
+        "type": "choice_entry",
+        "clips": [],
+        "minigame": "rescue",
+        "minigame_clip": "rescue_minigame_loop_seedance2",
+        "next": "N06B_RESULT"
+      },
+      {
+        "scene_id": "N06B_RESULT",
+        "label": "赵鹤鸣获救",
+        "type": "result_bridge",
+        "clips": [
+          "n06_group_alive_recut"
+        ],
+        "next": "N07_PRE"
+      },
+      {
+        "scene_id": "N06C",
+        "label": "教他自救",
+        "type": "result_bridge",
+        "clips": [
+          "n06_alias_recut",
+          "n06_group_alive_recut"
+        ],
+        "next": "N07_PRE"
+      },
+      {
+        "scene_id": "N07_PRE",
+        "label": "值班室",
+        "type": "pre_choice",
+        "clips": [
+          "n03_c_contract_native"
+        ],
+        "prompt": "签到簿正在等待下一个替代者。你要怎样结束这一章？",
+        "choice_ids": [
+          "N07E01",
+          "N07E02",
+          "N07E03"
+        ]
+      },
+      {
+        "scene_id": "N07E01",
+        "label": "签名接替",
+        "type": "result_bridge",
+        "clips": [],
+        "next": "E01_RESULT"
+      },
+      {
+        "scene_id": "N07E02",
+        "label": "共同切约",
+        "type": "choice_entry",
+        "clips": [],
+        "minigame": "contract",
+        "minigame_clip": "contract_minigame_loop_seedance2",
+        "next": "E02_RESULT"
+      },
+      {
+        "scene_id": "N07E03",
+        "label": "重写规则",
+        "type": "result_bridge",
+        "clips": [],
+        "next": "E03_RESULT"
+      },
+      {
+        "scene_id": "E01_RESULT",
+        "label": "原著仍在运行",
+        "type": "ending",
+        "clips": [
+          "e01_sign_result_recut"
+        ],
+        "ending_id": "E01"
+      },
+      {
+        "scene_id": "E02_RESULT",
+        "label": "危险共谋",
+        "type": "ending",
+        "clips": [
+          "e02_escape_recut"
+        ],
+        "ending_id": "E02"
+      },
+      {
+        "scene_id": "E03_RESULT",
+        "label": "世界失控",
+        "type": "ending",
+        "clips": [
+          "n07_d03_world_collapse_native"
+        ],
+        "ending_id": "E03"
+      }
+    ],
+    "choices": {
+      "N01A": {
+        "group": "N01",
+        "label": "A",
+        "text": "保持沉默，一动不动",
+        "hint": "压住恐惧",
+        "next": "N01A",
+        "effects": {},
+        "facts": {}
+      },
+      "N01B": {
+        "group": "N01",
+        "label": "B",
+        "text": "低声说：滚",
+        "hint": "进入追逐·偏离 +5",
+        "next": "N01B",
+        "effects": {
+          "deviation": 5
+        },
+        "facts": {}
+      },
+      "N01C": {
+        "group": "N01",
+        "label": "C",
+        "text": "脱口而出：我是你爹",
+        "hint": "创造者痕迹·偏离 +10·暴露 +15",
+        "next": "N01C",
+        "effects": {
+          "deviation": 10,
+          "exposure": 15
+        },
+        "facts": {
+          "creator_mark": true
+        }
+      },
+      "N02A": {
+        "group": "N02",
+        "label": "A",
+        "text": "谎称自己只是迷路",
+        "hint": "暴露 +5",
+        "next": "N02A",
+        "effects": {
+          "exposure": 5
+        },
+        "facts": {}
+      },
+      "N02B": {
+        "group": "N02",
+        "label": "B",
+        "text": "冒充失散的十二号",
+        "hint": "偏离 +5·暴露 +10",
+        "next": "N02B",
+        "effects": {
+          "deviation": 5,
+          "exposure": 10
+        },
+        "facts": {}
+      },
+      "N02C": {
+        "group": "N02",
+        "label": "C",
+        "text": "保持沉默，等符玘南开口",
+        "hint": "关注 +15",
+        "next": "N02C",
+        "effects": {
+          "interest": 15
+        },
+        "facts": {}
+      },
+      "N03A": {
+        "group": "N03",
+        "label": "A",
+        "text": "假装没看见四楼",
+        "hint": "维持原著轨道",
+        "next": "N03A",
+        "effects": {},
+        "facts": {}
+      },
+      "N03B": {
+        "group": "N03",
+        "label": "B",
+        "text": "提醒众人：别碰那个按钮",
+        "hint": "偏离 +5·暴露 +20",
+        "next": "N03B",
+        "effects": {
+          "deviation": 5,
+          "exposure": 20
+        },
+        "facts": {
+          "fourth_floor_seen": true
+        }
+      },
+      "N03C": {
+        "group": "N03",
+        "label": "C",
+        "text": "趁人不注意按下四楼",
+        "hint": "偏离 +20·暴露 +5",
+        "next": "N03C",
+        "effects": {
+          "deviation": 20,
+          "exposure": 5
+        },
+        "facts": {
+          "fourth_floor_seen": true
+        }
+      },
+      "N04A": {
+        "group": "N04",
+        "label": "A",
+        "text": "遵守规则，立刻进店",
+        "hint": "安全选择",
+        "next": "N04A",
+        "effects": {},
+        "facts": {}
+      },
+      "N04B": {
+        "group": "N04",
+        "label": "B",
+        "text": "观察符玘南的反应",
+        "hint": "关注 +10",
+        "next": "N04B",
+        "effects": {
+          "interest": 10
+        },
+        "facts": {}
+      },
+      "N04C": {
+        "group": "N04",
+        "label": "C",
+        "text": "跟随符玘南走向电梯",
+        "hint": "偏离 +15·关注 +10",
+        "next": "N04C",
+        "effects": {
+          "deviation": 15,
+          "interest": 10
+        },
+        "facts": {}
+      },
+      "N05A": {
+        "group": "N05",
+        "label": "A",
+        "text": "正面阻止：刀能切断契约",
+        "hint": "刀归周晏·偏离 +10·暴露 +25·关注 +20",
+        "next": "N05A",
+        "effects": {
+          "deviation": 10,
+          "exposure": 25,
+          "interest": 20
+        },
+        "facts": {
+          "knife_owner": "周晏"
+        }
+      },
+      "N05B": {
+        "group": "N05",
+        "label": "B",
+        "text": "沉默旁观，让事态继续",
+        "hint": "刀归符玘南·偏离 +15",
+        "next": "N05B",
+        "effects": {
+          "deviation": 15
+        },
+        "facts": {
+          "knife_owner": "符玘南"
+        }
+      },
+      "N05C": {
+        "group": "N05",
+        "label": "C",
+        "text": "事后私下找符玘南交涉",
+        "hint": "刀归符玘南·秘密交易·关注 +20",
+        "next": "N05C",
+        "effects": {
+          "interest": 20
+        },
+        "facts": {
+          "knife_owner": "符玘南",
+          "shared_secret": true
+        }
+      },
+      "N06A": {
+        "group": "N06",
+        "label": "A",
+        "text": "遵循原著，放弃赵鹤鸣",
+        "hint": "赵鹤鸣未获救",
+        "next": "N06A",
+        "effects": {},
+        "facts": {
+          "saved_support": false
+        }
+      },
+      "N06B": {
+        "group": "N06",
+        "label": "B",
+        "text": "出手相救，切断规则锚点",
+        "hint": "进入救援·偏离 +25·暴露 +15",
+        "next": "N06B",
+        "effects": {
+          "deviation": 25,
+          "exposure": 15
+        },
+        "facts": {}
+      },
+      "N06C": {
+        "group": "N06",
+        "label": "C",
+        "text": "告诉他签假名自救",
+        "hint": "偏离 +10·暴露 +10",
+        "next": "N06C",
+        "effects": {
+          "deviation": 10,
+          "exposure": 10
+        },
+        "facts": {
+          "saved_support": true
+        }
+      },
+      "N07E01": {
+        "group": "N07",
+        "label": "E01",
+        "text": "在值班簿签名，用替代者换出口",
+        "hint": "原著仍在运行",
+        "next": "N07E01",
+        "effects": {},
+        "facts": {}
+      },
+      "N07E02": {
+        "group": "N07",
+        "label": "E02",
+        "text": "与符玘南共同切断主契约",
+        "hint": "需秘密交易或关注 ≥30",
+        "next": "N07E02",
+        "effects": {
+          "interest": 5
+        },
+        "facts": {},
+        "unlock": "e02"
+      },
+      "N07E03": {
+        "group": "N07",
+        "label": "E03",
+        "text": "动用作者权限重写规则",
+        "hint": "需偏离 ≥55",
+        "next": "N07E03",
+        "effects": {
+          "deviation": 10
+        },
+        "facts": {
+          "world_rewritten": true
+        },
+        "unlock": "e03"
+      }
+    },
+    "endings": {
+      "E01": {
+        "title": "原著仍在运行",
+        "type": "章节结局",
+        "description": "你选择让值班契约继续运转。出口如约开启，但故事仍然依靠一个被留下的名字存活。",
+        "quote": "故事活着，只是因为总有人按时死去。",
+        "image": "game_assets/images/kf_e01_replacement.png"
+      },
+      "E02": {
+        "title": "危险共谋",
+        "type": "章节结局",
+        "description": "你与符玘南切断主契约。出口第一次没有索取替代者，而你们的秘密交易也从这一刻真正生效。",
+        "quote": "交易还有效。走吧。",
+        "image": "game_assets/images/shot_v22_009_contract_break.png"
+      },
+      "E03": {
+        "title": "世界失控",
+        "type": "章节结局",
+        "description": "你以作者权限重写规则。四楼沿文字裂缝坍塌，角色第一次获得自由，也失去了原著提供的所有保护。",
+        "quote": "当作者失去控制，角色才第一次拥有自由。",
+        "image": "game_assets/images/kf_e03_rewrite.png"
+      }
+    },
+    "chapter_path": [
+      "OPN",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07"
+    ],
+    "choice_groups": 7,
+    "branch_choices": 21,
+    "ending_count": 3,
+    "typical_total_minutes": "3–6",
+    "typical_route_video_seconds": 112,
+    "runtime_asset_seconds": 194.43,
+    "required_asset_count": 44,
+    "approved_asset_count": 44,
+    "missing_or_unapproved": []
+  },
+  "production_stats": {
+    "candidate_videos": 105
+  },
+  "assets": [
+    {
+      "asset_id": "kf_e01_replacement",
+      "kind": "images",
+      "file": "game_assets/images/kf_e01_replacement.png",
+      "sha256": "e502b6c1e926829beb6d70326d97ea27ebfa309062b4114aee33110d6f269203",
+      "route_class": "verified_image2"
+    },
+    {
+      "asset_id": "kf_e03_rewrite",
+      "kind": "images",
+      "file": "game_assets/images/kf_e03_rewrite.png",
+      "sha256": "c65286fa80d87eb8dc87f9248a7c54633f7b4c18b870c376b592dc8b1687644a",
+      "route_class": "verified_image2"
+    },
+    {
+      "asset_id": "shot_cover_art",
+      "kind": "images",
+      "file": "game_assets/images/shot_cover_art.png",
+      "sha256": "4f1666890e15ffe8eacc03f90c67da412a748a9a8bbbc5a728fa3547a576df43",
+      "route_class": "approved_locked_baseline"
+    },
+    {
+      "asset_id": "shot_v22_009_contract_break",
+      "kind": "images",
+      "file": "game_assets/images/shot_v22_009_contract_break.png",
+      "sha256": "9d1abfaf8ff731058d5987795719403fcf3b05ffd5ede784d934d18100971b38",
+      "route_class": "approved_locked_baseline"
+    },
+    {
+      "asset_id": "chase_minigame_loop_seedance2",
+      "kind": "videos",
+      "file": "game_assets/videos/chase_minigame_loop_seedance2.mp4",
+      "sha256": "166349ee447fa19e3ef9c4638df28c10c5b238b563232eb178ec45b9cfcb37d2",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": null,
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "contract_minigame_loop_seedance2",
+      "kind": "videos",
+      "file": "game_assets/videos/contract_minigame_loop_seedance2.mp4",
+      "sha256": "eecbf3d27b5cc6342d6049e5b1993d410cf8eed1ac7c7b2cfdd0599b339b4d88",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": null,
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "e01_sign_result_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/e01_sign_result_recut.mp4",
+      "sha256": "0c3814d0d4aefbc65b72521e45ad1cbf48b7756314b7f20b70c27bcb9f1c97a5",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.08,
+      "subtitle_file": "game_assets/subtitles/e01_sign_result_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "e02_escape_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/e02_escape_recut.mp4",
+      "sha256": "fafa35d6cd7a8fc84c7f99faaea29d4a474de59c82715a06164b8c033690f1dd",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 2.08,
+      "subtitle_file": "game_assets/subtitles/e02_escape_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "fu_entrance_native",
+      "kind": "videos",
+      "file": "game_assets/videos/fu_entrance_native.mp4",
+      "sha256": "999c6937ec32ac42090e3ab3f92fb92b515a83924f28150a69c1b2797a0e7a46",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 0.5625,
+      "width": 720,
+      "height": 1280,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/fu_entrance_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "identity_b05_native",
+      "kind": "videos",
+      "file": "game_assets/videos/identity_b05_native.mp4",
+      "sha256": "c222a215be43e11bae0cf010d03c05b4cf068166aed25cbfbf53e5cc96650723",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/identity_b05_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "identity_c03_native",
+      "kind": "videos",
+      "file": "game_assets/videos/identity_c03_native.mp4",
+      "sha256": "fa51331053466cc395900dfae6b2ad91498235c9c7f7cfa7995103cc69490cc0",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/identity_c03_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "identity_c05_native",
+      "kind": "videos",
+      "file": "game_assets/videos/identity_c05_native.mp4",
+      "sha256": "b0d22adf0000f470b95cc76905060df1f5572e9435d8539768bf530c6b884d0e",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/identity_c05_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "interrogation_native",
+      "kind": "videos",
+      "file": "game_assets/videos/interrogation_native.mp4",
+      "sha256": "14e418da29f3cdbf7a2bdfea412fdd42dc9541697b300ef242142dfd5c070c42",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/interrogation_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n01c_breath_dialogue_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n01c_breath_dialogue_recut.mp4",
+      "sha256": "baf1cdd0d356ded3ccd42a96d297d9964ad71a8f51643020f2ca161840b1ede5",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.04,
+      "subtitle_file": "game_assets/subtitles/n01c_breath_dialogue_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n03_a_result_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n03_a_result_native.mp4",
+      "sha256": "f20ce22e4b611ab19c00db932c60333f037eaeb5b498b4d28ba6a604f87ad2cb",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n03_a_result_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n03_c_contract_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n03_c_contract_native.mp4",
+      "sha256": "d028922f3510019c837a624247dea6a9858d5293878fd67966af54b244d71c57",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n03_c_contract_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n03_elevator_tension",
+      "kind": "videos",
+      "file": "game_assets/videos/n03_elevator_tension.mp4",
+      "sha256": "65251b1f9fd06c440fb602ae8f1cafaeb4fb6c19350d3dfbcbd93ca8b807d5a2",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n03_elevator_tension.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n03_fourth_floor_button_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n03_fourth_floor_button_native.mp4",
+      "sha256": "6cb90c88d546a7e70d5e72a8d0c3403d7a34fe93a634294e3c183095b655955a",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 0.75,
+      "width": 834,
+      "height": 1112,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n03_fourth_floor_button_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n03_ignore_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n03_ignore_recut.mp4",
+      "sha256": "37f6c2d543d3a38f44703c80b18153d798281d6d1b230cb7927c176df31f9206",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.55,
+      "subtitle_file": "game_assets/subtitles/n03_ignore_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n03b_elevator_denial_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n03b_elevator_denial_native.mp4",
+      "sha256": "511a0a73192c5a3f07ee2dbedae92a413222a1ceedf7f1ed023cfe9095c2dc82",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 0.75,
+      "width": 834,
+      "height": 1112,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n03b_elevator_denial_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n04_a_result_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n04_a_result_native.mp4",
+      "sha256": "0b8e1f98f78f0c2bd4428420d00ef561c3e5cc9cb1f3acfb8ed93b242a88a1e9",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n04_a_result_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n04_deduction_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n04_deduction_native.mp4",
+      "sha256": "c445db1f123904fcce5d169530ce9de529828c055746420e063c0de46c017829",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n04_deduction_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n04_observe_result_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n04_observe_result_recut.mp4",
+      "sha256": "06a8e5034a171e7b20773cf067de9ccc782935fd3bf7741a92abf78f653a13a8",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.25,
+      "subtitle_file": "game_assets/subtitles/n04_observe_result_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n04_trigger_pre_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n04_trigger_pre_recut.mp4",
+      "sha256": "268f57fafad6f76a4c7f8f3538163430c60dca7880597ea8d52733b18e0a40dc",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.67,
+      "subtitle_file": "game_assets/subtitles/n04_trigger_pre_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n05_confront_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n05_confront_recut.mp4",
+      "sha256": "52bebea0fdf0b2843b5490b70b3fbedbfadaeeb17fcce2e42205f6d161d2876f",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.25,
+      "subtitle_file": "game_assets/subtitles/n05_confront_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n05_deal_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n05_deal_recut.mp4",
+      "sha256": "eef772c30682304ae0374e48c55238ee3031b0b1b8d18cf64c49a1a077491425",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.37,
+      "subtitle_file": "game_assets/subtitles/n05_deal_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n05_silent_bridge_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n05_silent_bridge_recut.mp4",
+      "sha256": "93142e943512094596620990f9fca18518070f9cacabcc09a28322e5ef8ae7ee",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 4.55,
+      "subtitle_file": "game_assets/subtitles/n05_silent_bridge_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n05_take_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n05_take_recut.mp4",
+      "sha256": "4f8187eeaea4eea6dc318ccc7fe2caa74f472b49a85fb6055192cb2ca3055e85",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.67,
+      "subtitle_file": "game_assets/subtitles/n05_take_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n06_abandon_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n06_abandon_recut.mp4",
+      "sha256": "50c73608aec34828cb44c9fc543d46aef7c9e91b05fdca0a9ce81601b623e2f9",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 2.8,
+      "subtitle_file": "game_assets/subtitles/n06_abandon_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n06_alias_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n06_alias_recut.mp4",
+      "sha256": "3c15f89e66821d1edeb0b123ed040f9a9463e7702e41edc50cabc85662c65719",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 3.46,
+      "subtitle_file": "game_assets/subtitles/n06_alias_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n06_group_alive_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n06_group_alive_recut.mp4",
+      "sha256": "3d36680c9f1288c6933d9a15cd5fc92c0b2f6a164fa6aa4db1f5af5c79caa75c",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n06_group_alive_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n06_threshold_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/n06_threshold_recut.mp4",
+      "sha256": "4970e3c2023bc0f5bf0d1a418e106ff6a7cc5cf07a085ec4c2ea241365640f5a",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 2.8,
+      "subtitle_file": "game_assets/subtitles/n06_threshold_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "n07_d03_world_collapse_native",
+      "kind": "videos",
+      "file": "game_assets/videos/n07_d03_world_collapse_native.mp4",
+      "sha256": "aed37b8ffc15eb9a0e52f91e5e5a3a421586fd6b2f062b716e82e39585b68072",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 0.75,
+      "width": 834,
+      "height": 1112,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/n07_d03_world_collapse_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "opn01_writer_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/opn01_writer_recut.mp4",
+      "sha256": "c24015cfb3ef5ea12e9102ca7c3aee9f2c34caf4e5a94268ba11ca03678911c5",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/opn01_writer_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "opn02_anomaly_recut",
+      "kind": "videos",
+      "file": "game_assets/videos/opn02_anomaly_recut.mp4",
+      "sha256": "6fc6453292a52156f09ddaf020dd8e87c6b582f04c6ae4b1d74d3d479992159d",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/opn02_anomaly_recut.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "opn03_landing_native",
+      "kind": "videos",
+      "file": "game_assets/videos/opn03_landing_native.mp4",
+      "sha256": "8e3174d6327e5c83c806726a0f578fd69ab7ed23afd96a5e965a27b883b204ce",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/opn03_landing_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "opn03_rules_native",
+      "kind": "videos",
+      "file": "game_assets/videos/opn03_rules_native.mp4",
+      "sha256": "633380386ae80afbcdcd47b4d4db167a972f35830b7b60ba180edce94a4a0871",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/opn03_rules_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "opn04_outsider_native",
+      "kind": "videos",
+      "file": "game_assets/videos/opn04_outsider_native.mp4",
+      "sha256": "2ccaf74ac58434f510d5079343da33d543927f3bc8f704670cfd2eb7606d9bac",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/opn04_outsider_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "rescue_minigame_loop_seedance2",
+      "kind": "videos",
+      "file": "game_assets/videos/rescue_minigame_loop_seedance2.mp4",
+      "sha256": "30ab5af773bcc1490f562471b56754998a9e2990933cc7b3c145a9ef313c08d6",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": null,
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "scanner_native",
+      "kind": "videos",
+      "file": "game_assets/videos/scanner_native.mp4",
+      "sha256": "a4e83ece15e9e4ae9e7680f4afaac08734f0cfef4041ffb86aea1000eed28ac8",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/scanner_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_a02_creature_retreat",
+      "kind": "videos",
+      "file": "game_assets/videos/v_a02_creature_retreat.mp4",
+      "sha256": "653447ea1ab91138c9fcfe76783eb0f33d60a98967c06332ccde238b90c340ec",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_subtle_motion",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_a02_creature_retreat.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_a03_team_approach",
+      "kind": "videos",
+      "file": "game_assets/videos/v_a03_team_approach.mp4",
+      "sha256": "d9ae72ede34384a3cd9b42dc57a81830546bfe10ac2c875611d91ca2490e129e",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_a03_team_approach.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_b01_evade_sign",
+      "kind": "videos",
+      "file": "game_assets/videos/v_b01_evade_sign.mp4",
+      "sha256": "f3c48ea2b08e78532dc37378f8db44c8281a55379164ee5c94964a52b4eac769",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_b01_evade_sign.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_b02_slide_shutter",
+      "kind": "videos",
+      "file": "game_assets/videos/v_b02_slide_shutter.mp4",
+      "sha256": "d0357448cab36085d111d96e94234b34baff20b251e265db3582dfa60061d22b",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.333333,
+      "width": 1112,
+      "height": 834,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_b02_slide_shutter.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_bs01_light_rescue",
+      "kind": "videos",
+      "file": "game_assets/videos/v_bs01_light_rescue.mp4",
+      "sha256": "e3ccfe52f854edf8bd26643cfd8c8042615f83e22ee7dcdfbebc3d8adcd3c41f",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_bs01_light_rescue.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_bs02_withdraw",
+      "kind": "videos",
+      "file": "game_assets/videos/v_bs02_withdraw.mp4",
+      "sha256": "339908f23a807dc7443e2a53a8a06aac90b30f64ae539d2bc6572dcbc2af8b6f",
+      "route_class": "motion_reviewed_existing_recut",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_bs02_withdraw.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "v_n01_choice_loop",
+      "kind": "videos",
+      "file": "game_assets/videos/v_n01_choice_loop.mp4",
+      "sha256": "cd404628e14ef5063349b2c49f66be07ac4bb35ad77dd206cb1bff024af3f2a6",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 1.777778,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/v_n01_choice_loop.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    },
+    {
+      "asset_id": "zhou_unknown_native",
+      "kind": "videos",
+      "file": "game_assets/videos/zhou_unknown_native.mp4",
+      "sha256": "7600954b646cfb1d7fb8a70e6cf0cc37deda1b9ffc89e2107a278fe13576c715",
+      "route_class": "motion_reviewed_existing",
+      "motion_class": "passed_dynamic",
+      "promotion_eligible": true,
+      "technical_status": "passed",
+      "aspect_ratio": 0.75,
+      "width": 834,
+      "height": 1112,
+      "duration_seconds": 5.06,
+      "subtitle_file": "game_assets/subtitles/zhou_unknown_native.vtt",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frame_rate": 24.0
+    }
+  ]
+}
